@@ -1,8 +1,8 @@
 # Support Rotation Scheduler
 
-Generates a weekly support rota for a 4-person team (Steven, Simon, Christiaan, Manrich), accounting for alternating off Fridays. Fairness is achieved by maintaining independent rotations for off-Friday and normal weeks, and preventing consecutive week assignments for the same engineer.
+Generates a weekly support rota for a 4-person team (Steven, Simon, Christiaan, Manrich), accounting for alternating off Fridays.
 
-## Usage
+## CLI (existing)
 
 ```
 node src/scheduler.js --start 2026-01-12 --startEngineer Steven --offFriday true --weeks 12
@@ -12,24 +12,50 @@ node src/scheduler.js --start 2026-01-12 --startEngineer Steven --offFriday true
 - `--startEngineer`: One of Steven, Simon, Christiaan, Manrich.
 - `--offFriday`: Whether the first week is an off Friday (`true`/`false`). Alternates each week thereafter.
 - `--weeks`: Number of weeks to generate (default: 26).
-- `--weeks`: Number of weeks to generate (default: 26).
 
-Example output:
+## Web App (TypeScript + React SPA)
 
+A static calendar UI built with React, react-big-calendar, and Chart.js that visualizes the rotation and fairness metrics.
+
+### Features
+
+- **Interactive Calendar**: Uses react-big-calendar for a professional month view with color-coded engineer assignments
+- **Visual Analytics**: Chart.js bar and doughnut charts for fairness metrics
+- **Inputs**: Configure start Monday, starting engineer, first-week off Friday flag, and number of weeks
+- **Fairness Metrics**:
+  - Total weeks per engineer (bar chart)
+  - Off-Friday coverage distribution (doughnut chart)
+  - Average and minimum rotation gaps (table)
+- **Off-Friday Indicator**: Events on off-Friday weeks show a red border
+
+### Run locally
+
+```bash
+npm install
+npm run dev
 ```
-Week of 2026-01-12 → 2026-01-16 | Off Friday: yes | Steven
-Week of 2026-01-19 → 2026-01-23 | Off Friday: no  | Simon
-...
 
- Fairness (total weeks this interval):
- - Steven: 3
- - Simon: 3
- - Christiaan: 3
- - Manrich: 3
+Open http://localhost:5173 in your browser.
+
+### Build static site (for GitHub Pages)
+
+This builds to the `docs/` folder so Pages can serve from `main/docs`.
+
+```bash
+npm run build
 ```
 
-## Notes
+### GitHub Pages setup
 
-- The algorithm keeps separate fair queues for off-Friday and normal weeks, so off-Friday coverage is evenly distributed over time.
-- Back-to-back assignments are avoided: if the next engineer would be the same as last week, the scheduler picks the next in the queue.
-- A fairness summary shows how many weeks each engineer was on support in the generated interval.
+- In repository Settings → Pages, set Source = Deploy from a branch, Branch = `main` and Folder = `/docs`.
+- Commit and push `docs/` artifacts from the build.
+
+### Tech Stack
+
+- React 18 + TypeScript
+- Vite (build tool)
+- react-big-calendar (calendar component)
+- Chart.js + react-chartjs-2 (data visualizations)
+- date-fns (date utilities)
+
+> The CLI script remains available for quick console schedules, while the SPA provides an interactive calendar view with visual analytics.
