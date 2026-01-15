@@ -1,0 +1,19 @@
+{
+  "name": "support-rotation",
+  "version": "1.0.0",
+  "description": "Weekly support rotation scheduler with alternating off Fridays.",
+  "type": "module",
+  "bin": {
+    "support-rotation": "src/scheduler.js"
+  },
+  "scripts": {
+    "start": "node src/scheduler.js"
+  },
+  "keywords": [
+    "support",
+    "rotation",
+    "schedule"
+  ],
+  "author": "",
+  "license": "UNLICENSED"
+}
