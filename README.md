@@ -2,17 +2,6 @@
 
 Generates a weekly support rota for a 4-person team (Steven, Simon, Christiaan, Manrich), accounting for alternating off Fridays.
 
-## CLI (existing)
-
-```
-node src/scheduler.js --start 2026-01-12 --startEngineer Steven --offFriday true --weeks 12
-```
-
-- `--start`: Monday date for the first week (YYYY-MM-DD).
-- `--startEngineer`: One of Steven, Simon, Christiaan, Manrich.
-- `--offFriday`: Whether the first week is an off Friday (`true`/`false`). Alternates each week thereafter.
-- `--weeks`: Number of weeks to generate (default: 26).
-
 ## Web App (TypeScript + React SPA)
 
 A static calendar UI built with React, react-big-calendar, and Chart.js that visualizes the rotation and fairness metrics.
@@ -47,8 +36,18 @@ npm run build
 
 ### GitHub Pages setup
 
-- In repository Settings → Pages, set Source = Deploy from a branch, Branch = `main` and Folder = `/docs`.
-- Commit and push `docs/` artifacts from the build.
+**Option 1: Automated with GitHub Actions (Recommended)**
+
+- In repository Settings → Pages, set Source = "GitHub Actions"
+- Push your code to the `main` branch
+- The workflow in `.github/workflows/deploy.yml` will automatically build and deploy
+- Site will be available at `https://<username>.github.io/<repository-name>/`
+
+**Option 2: Manual deployment**
+
+- In repository Settings → Pages, set Source = Deploy from a branch, Branch = `main` and Folder = `/docs`
+- Run `npm run build` locally
+- Commit and push `docs/` artifacts from the build
 
 ### Tech Stack
 
